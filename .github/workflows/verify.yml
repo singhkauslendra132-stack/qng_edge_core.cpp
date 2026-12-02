@@ -1,0 +1,9 @@
+name: Verify QNG Edge Core
+on: [push]
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and Run C++17 Core
+        run: g++ -O3 -std=c++17 qng_edge_core.cpp -o qng_edge_core && ./qng_edge_core
